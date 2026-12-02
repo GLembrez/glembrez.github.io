@@ -1,0 +1,20 @@
+# Installed dependencies
+node_modules/
+
+# Generated presentation website
+dist/
+
+# Package-manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# Operating-system files
+.DS_Store
+Thumbs.db
