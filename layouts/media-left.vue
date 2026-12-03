@@ -49,10 +49,10 @@ const props = defineProps({
 .media-column {
   align-self: stretch;
   min-height: 0;
-  padding: 7%;
+  padding: 5%;
 }
 
 .content-column {
-  padding: 0 5% 5% 10%;
+  padding: 5%;
 }
 </style>
