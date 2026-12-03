@@ -9,7 +9,7 @@ subtitle: How understanding the geometry of the trajectory space helps us shape 
 authorLine: presented by Gabin Lembrez
 transition: fade
 media:
-  - src: /media/img/nmm_final_1600.png
+  - src: /media/img/nmm_render.png
     alt: Natural motion manifold visualization
 ---
 
@@ -205,9 +205,13 @@ media: /media/video/nmm_uturn.mp4
 ---
 # Result
 
+<v-clicks>
+
 - Successfull reversal by composition of three NMMs. 
 - Staying close to the NMMs: *energy efficiency* 
 - Invariance of NMMs $\implies$ always ending a step safely
+
+</v-clicks>
 
 ---
 layout: media-left
