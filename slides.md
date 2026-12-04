@@ -58,7 +58,11 @@ backgroundSize: cover
 ---
 
 # Reinforcement Learning:
-### Did we solve locomotion ? 
+### Did we solve locomotion ?
+
+<div v-click class="research-question">
+  Is it time to throw models away?
+</div>
 
 <style>
 h1 {
@@ -68,6 +72,26 @@ h1 {
 
 h1 + h3 {
   margin-top: 0;
+}
+
+.research-question {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 80%;
+  padding: 0.8em 1em;
+  text-align: center;
+  font-size: 2em;
+  font-weight: 700;
+
+  background-color: color-mix(
+    in srgb,
+    var(--background) 80%,
+    transparent
+  );
+  border-radius: 0.1em;
 }
 </style>
 
@@ -85,7 +109,7 @@ media:
 - Conservative nonlinear hybrid model.
     $$
         \left\{ \begin{matrix} \dot x = f(x) & x\in \mathcal{X} \\
-        x^+ = \Delta_i(_x^-)& x^- \in \mathcal{S}_i \end{matrix} \right. 
+        x^+ = \Delta_i(x^-)& x^- \in \mathcal{S}_i \end{matrix} \right. 
     $$
 - No existing method that systematically accounts for its intrinsic dynamics
   
@@ -123,10 +147,10 @@ media:
 
 <v-clicks at="+0">
 
-- The generator is the intersection of $\mathcal{M}$ with a Poincaré section $\mathcal{S}$
+- The *generator* is the intersection of $\mathcal{M}$ with a Poincaré section $\mathcal{S}$
 - Let $r(z)=0$ identify a periodic trajectory $z$.  
     $$ 
-        \left.\frac{\partial r}{\partial r}\right|_{z_k} v \implies z_{k+1} = z_k+\delta v
+        \left.\frac{\partial r}{\partial z}\right|_{z_k} v \implies z_{k+1} = z_k+\delta v
     $$
 - *Bifurcation points*: crossing with different families of motion
 
@@ -147,7 +171,7 @@ media:
 
 - Each generator encodes a continuous *family of motion*. 
 - Families are connected through bifurcation points. 
-- Rich behaviours emerge from hoping in place.
+- Rich behaviours emerge from hopping in place.
 
 </template>
 <template #1>
@@ -180,8 +204,8 @@ media:
 # Synthesis of complex motion
 
 - *Goal*: design and stabilize a non-periodic reversal maneuver
-- *Idea*: Staying close to NMMs generates agile efficient motion
-- *Method*: composition of forward, backward and switching NMM
+- *Idea*: Staying close to NMMs generates agile and efficient motion
+- *Method*: composition of forward, backward and switching NMMs
 
 ---
 layout: media-left
@@ -191,6 +215,10 @@ media: /media/img/nmm_orbit_transfer.png
 
 Let $\mathcal{M}_t$ be the target NMM. The *one step capture problem* is:
 
+<v-switch>
+
+<template #0>
+
 $$
     \begin{align*}
     \min_{x,u,E,\phi} &  \quad \int_0^T u^T R u \; dt \\
@@ -199,6 +227,19 @@ $$
         & \quad x(T) = \mathcal{M}_t (E,\phi) 
     \end{align*}
 $$
+
+</template>
+
+<template #1>
+<div class="callout">
+
+"Reach $\mathcal{M}_t$ in $T$ seconds using as little actuation as possible"
+
+</div>
+</template>
+
+</v-switch>
+
 ---
 layout: media-left
 media: /media/video/nmm_uturn.mp4
@@ -207,7 +248,7 @@ media: /media/video/nmm_uturn.mp4
 
 <v-clicks>
 
-- Successfull reversal by composition of three NMMs. 
+- Successful reversal by composition of three NMMs. 
 - Staying close to the NMMs: *energy efficiency* 
 - Invariance of NMMs $\implies$ always ending a step safely
 
@@ -219,7 +260,7 @@ media: /media/video/walker_nmm_animation.mp4
 ---
 # Next step: dissipative systems
 
-In practice, legged system dissipates energy in the ground
+In practice, legged systems dissipate energy in the ground
 
 <v-click>
 
@@ -257,4 +298,17 @@ media: media/img/generators_full.svg
 We can describe and leverage this structure systematically for a fraction of the cost using the model-based approach. 
 
 </div>
+
 ---
+layout: center
+class: text-center
+---
+
+# Thank you for your attention!
+
+<style>
+h1 {
+  font-size: 3em;
+  margin: 0;
+}
+</style>
